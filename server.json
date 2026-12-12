@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "ar.com.flaviaperrone/mcp",
+  "description": "Public informational Spanish-language MCP server for Lic. Flavia Perrone (M.P. 10091, Córdoba, Argentina): clinical specialty & appointment orientation (CBT, perinatal mental health, adolescents, neurocognitive assessment, school ESI workshops), office location & access, and verified credentials.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/cesarschiavoni/flaviaperrone-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://flaviaperrone.com.ar/api/public/mcp"
+    }
+  ]
+}

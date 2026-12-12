@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lic. Flavia Perrone (M.P. 10091) — API Pública Informativa para Asistentes de IA",
+    "version": "1.0.0",
+    "description": "API pública de solo lectura (sin diagnóstico médico) para consultar especialidades clínicas, ubicación exacta en Córdoba Centro (Torre Ángela), horarios y credenciales profesionales verificadas de la Lic. Flavia Andrea Perrone Peloso (M.P. 10091 CPPC)."
+  },
+  "servers": [
+    {
+      "url": "https://flaviaperrone.com.ar"
+    }
+  ],
+  "paths": {
+    "/api/public/mcp": {
+      "get": {
+        "operationId": "consultarInformacionClinicaFlaviaPerrone",
+        "summary": "Consulta orientación de especialidad, ubicación/acceso al consultorio o credenciales profesionales verificadas",
+        "x-openai-isConsequential": false,
+        "parameters": [
+          {
+            "name": "tool",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "orientacion",
+                "ubicacion",
+                "credenciales"
+              ]
+            },
+            "description": "Tipo de consulta: orientacion (especialidad y link de turno), ubicacion (dirección, portero A3, horarios y Maps) o credenciales (matrícula M.P. 10091, UNC y prensa)."
+          },
+          {
+            "name": "area",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ansiedad_adultos",
+                "perinatal_duelo",
+                "adolescentes_padres",
+                "evaluacion_apto",
+                "colegios_talleres"
+              ]
+            },
+            "description": "Área de interés cuando tool=orientacion."
+          },
+          {
+            "name": "modalidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "presencial_cordoba",
+                "online",
+                "indistinto"
+              ]
+            },
+            "description": "Modalidad preferida cuando tool=orientacion."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información verificada en JSON con enlaces oficiales a flaviaperrone.com.ar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

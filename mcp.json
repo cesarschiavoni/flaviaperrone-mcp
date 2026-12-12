@@ -1,0 +1,18 @@
+{
+  "name": "flavia-perrone-psicologia-mcp",
+  "displayName": "Lic. Flavia Perrone (M.P. 10091) — Psicología Clínica, Perinatal, Adolescentes y Evaluaciones en Córdoba",
+  "version": "1.0.0",
+  "description": "Servidor MCP público e informativo (sin diagnóstico médico) de la Lic. Flavia Andrea Perrone Peloso (M.P. 10091 CPPC, UNC Reg. A 028160): orientación de especialidad por motivo de consulta, ubicación y acceso exacto en Torre Ángela (Córdoba Centro) y verificación de credenciales y medios.",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://flaviaperrone.com.ar/api/public/mcp"
+  },
+  "openapi": "https://flaviaperrone.com.ar/api/public/openapi.json",
+  "llms_txt": "https://flaviaperrone.com.ar/llms.txt",
+  "llms_full_txt": "https://flaviaperrone.com.ar/llms-full.txt",
+  "tools": [
+    "orientar_especialidad_y_turno",
+    "consultar_ubicacion_y_acceso",
+    "verificar_credenciales_y_medios"
+  ]
+}
